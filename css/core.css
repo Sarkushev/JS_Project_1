@@ -11,7 +11,8 @@
 
 body {
     font-family: "Britannic Bold", sans-serif;
-    background: #c2d0d0;
+    background: var(--bg-darker);
+    color: var(--text-light);
 }
 
 .btn {
@@ -19,23 +20,28 @@ body {
     height: 50px;
     font-size: 20px;
     cursor: pointer;
-    border: 1px solid var(--orange);
-    background: black;
-    color: var(--orange);
+    border: 1px solid var(--primary);
+    background: var(--bg-dark);
+    color: var(--primary-light);
     border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
 .btn:hover {
-    background: #414349;
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
 }
 
 .btn:active {
-    background: #56585D;
-    border: 2px solid var(--orange);
+    background: var(--primary-dark);
+    transform: translateY(0);
 }
 
 a {
     text-decoration: none;
+    color: var(--primary-light);
 }
 
 li {
@@ -45,7 +51,7 @@ li {
 h1 {
     text-align: center;
     font-size: 70px;
-    color: white;
+    color: var(--text-light);
     margin: 0 auto;
     text-transform: uppercase;
     font-weight: 600;
@@ -54,7 +60,7 @@ h1 {
 h2 {
     text-align: center;
     font-size: 30px;
-    color: white;
+    color: var(--text-light);
     margin: 0 auto;
     text-transform: uppercase;
     font-weight: 600;
@@ -63,7 +69,7 @@ h2 {
 h3 {
     text-align: center;
     font-size: 30px;
-    color: white;
+    color: var(--text-light);
     margin: 0 auto;
     text-transform: uppercase;
     font-weight: 600;
@@ -71,18 +77,18 @@ h3 {
 
 h4 {
     font-size: 24px;
-    color: white;
+    color: var(--text-light);
     text-transform: uppercase;
     font-weight: 600;
 }
 
 strong {
-    color: #F79300;
+    color: var(--primary);
 }
 
 label {
     font-size: 24px;
-    color: var(--orange);
+    color: var(--primary);
 }
 
 input {
@@ -90,13 +96,21 @@ input {
     height: 50px;
     font-size: 20px;
     padding-left: 5px;
-    color: var(--orange);
-    background: black;
-    border: 2px solid var(--orange);
+    color: var(--primary-light);
+    background: var(--bg-dark);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
 }
 
 .checker {
-    color: white;
+    color: var(--text-light);
     font-size: 30px;
 }
 
@@ -104,21 +118,29 @@ input {
     display: block;
     width: 100px;
     height: 100px;
-    background: var(--orange);
-    color: black;
+    background: var(--primary);
+    color: var(--bg-darker);
     font-size: 20px;
     text-transform: uppercase;
     border-radius: 50%;
     font-weight: 800;
     z-index: 1;
+    transition: all 0.3s ease;
 }
 
 .btn-slide:hover {
-    background: #b68733 !important;
+    background: var(--primary-light) !important;
     cursor: pointer;
     color: white;
+    transform: scale(1.1);
 }
 
 :root {
-    --orange: orange
+    --primary: #8B5CF6;
+    --primary-dark: #7C3AED;
+    --primary-light: #A78BFA;
+    --accent: #C4B5FD;
+    --text-light: #E9D5FF;
+    --bg-dark: #1F1A2D;
+    --bg-darker: #151321;
 }

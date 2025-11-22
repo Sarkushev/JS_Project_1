@@ -3,7 +3,7 @@ html {
     margin: 0;
     padding: 0;
     position: fixed;
-    background: black;
+    background: var(--bg-darker);
 }
 
 .header {
@@ -15,7 +15,7 @@ html {
     position: fixed;
     right: 2rem;
     bottom: 2rem;
-    background: #FFDD00;
+    background: var(--primary);
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 50%;
@@ -31,4 +31,5 @@ html {
     width: 4rem;
     height: 4rem;
     line-height: 4rem;
+    background: var(--primary-light);
 }

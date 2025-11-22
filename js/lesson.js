@@ -92,10 +92,12 @@ const eurInput = document.querySelector('#eur');
 const converter = (element, target1, target2, currentType) => {
     element.addEventListener('input', async () => {
         try {
-            const response = await fetch('../data/converter.json');
-            if (!response.ok) throw new Error('Не удалось загрузить данные');
-
-            const data = await response.json();
+            // Используем фиксированные курсы вместо JSON
+            const exchangeRates = {
+                usd: 87.68,
+                eur: 101.55
+            };
+            
             const value = parseFloat(element.value);
 
             if (!element.value || isNaN(value)) {
@@ -106,20 +108,27 @@ const converter = (element, target1, target2, currentType) => {
 
             switch(currentType) {
                 case 'som':
-                    target1.value = (value / data.usd).toFixed(2);
-                    target2.value = (value / data.eur).toFixed(2);
+                    target1.value = (value / exchangeRates.usd).toFixed(2);
+                    target2.value = (value / exchangeRates.eur).toFixed(2);
                     break;
                 case 'usd':
-                    target1.value = (value * data.usd).toFixed(2);
-                    target2.value = ((value * data.usd) / data.eur).toFixed(2);
+                    target1.value = (value * exchangeRates.usd).toFixed(2);
+                    target2.value = ((value * exchangeRates.usd) / exchangeRates.eur).toFixed(2);
                     break;
                 case 'eur':
-                    target1.value = (value * data.eur).toFixed(2);
-                    target2.value = ((value * data.eur) / data.usd).toFixed(2);
+                    target1.value = (value * exchangeRates.eur).toFixed(2);
+                    target2.value = ((value * exchangeRates.eur) / exchangeRates.usd).toFixed(2);
                     break;
             }
+            
+            console.log('Конвертация выполнена:', {
+                input: value,
+                result1: target1.value,
+                result2: target2.value
+            });
+            
         } catch (error) {
-            console.error(error);
+            console.error('Ошибка конвертации:', error);
         }
     });
 };
@@ -129,36 +138,97 @@ converter(usdInput, somInput, eurInput, 'usd');
 converter(eurInput, somInput, usdInput, 'eur');
 
 
-//Card Swicher
-
+// Card Switcher
 const card = document.querySelector('.card');
 const btnPrev = document.querySelector('#btn-prev');
 const btnNext = document.querySelector('#btn-next');
 
-let count = 1
-const totalCards = 200
+let count = 1;
+const totalCards = 10; // Уменьшим для демонстрации
 
-async function getCardData(cardNumber){
-    try{
+// Массив с данными карточек
+const cardData = [
+    { id: 1, title: "Первая карточка", completed: true, description: "Это первая демо-карточка" },
+    { id: 2, title: "Вторая карточка", completed: false, description: "Это вторая демо-карточка" },
+    { id: 3, title: "Третья карточка", completed: true, description: "Это третья демо-карточка" },
+    { id: 4, title: "Четвертая карточка", completed: false, description: "Это четвертая демо-карточка" },
+    { id: 5, title: "Пятая карточка", completed: true, description: "Это пятая демо-карточка" },
+    { id: 6, title: "Шестая карточка", completed: false, description: "Это шестая демо-карточка" },
+    { id: 7, title: "Седьмая карточка", completed: true, description: "Это седьмая демо-карточка" },
+    { id: 8, title: "Восьмая карточка", completed: false, description: "Это восьмая демо-карточка" },
+    { id: 9, title: "Девятая карточка", completed: true, description: "Это девятая демо-карточка" },
+    { id: 10, title: "Десятая карточка", completed: false, description: "Это десятая демо-карточка" }
+];
 
-        const response = await fetch(`https://jsonplaceholder.typicode.com/todos/${cardNumber}`);
-        if(!response.ok){
-            throw new Error('Error in server')
-        }
-        return await response.json()
+// Функция обновления карточки
+function updateCard(cardData) {
+    card.innerHTML = `
+        <h4>${cardData.title}</h4>
+        <p>${cardData.description}</p>
+        <p style='color: ${cardData.completed ? "green" : "red"}'>
+            Статус: ${cardData.completed ? "Выполнено" : "Не выполнено"}
+        </p>
+        <span>ID: ${cardData.id}</span>
+    `;
+}
 
-    }catch (error){
-        console.log('errrr data: ', error);
-        return null;
-        
+// Функция загрузки карточки
+function loadCard(cardNumber) {
+    if (cardNumber >= 1 && cardNumber <= totalCards) {
+        const cardDataItem = cardData[cardNumber - 1];
+        updateCard(cardDataItem);
+    } else {
+        card.innerHTML = `<p>Карточка не найдена</p>`;
     }
 }
 
-function updateCard(cardData){
-    card.innerHTML = `
-    <p>${cardData.title}</p>
-    <p style='color: ${cardData.completed ? "green": "yellow"}'> ${cardData.completed}
-    <span>${cardData.id}</span>
-    `
-}
+// Обработчики кнопок
+btnNext.addEventListener('click', () => {
+    count = count < totalCards ? count + 1 : 1;
+    loadCard(count);
+});
 
+btnPrev.addEventListener('click', () => {
+    count = count > 1 ? count - 1 : totalCards;
+    loadCard(count);
+});
+
+// Загружаем первую карточку при загрузке страницы
+loadCard(count);
+
+// Weather - демо версия
+const cityInput = document.querySelector('.cityName');
+const citySpan = document.querySelector('.city');
+const tempSpan = document.querySelector('.temp');
+
+// Демо-данные для популярных городов
+const demoWeatherData = {
+    'москва': { name: 'Москва', country: 'RU', temp: 15, desc: 'облачно' },
+    'лондон': { name: 'Лондон', country: 'GB', temp: 12, desc: 'дождь' },
+    'нью-йорк': { name: 'Нью-Йорк', country: 'US', temp: 20, desc: 'солнечно' },
+    'токио': { name: 'Токио', country: 'JP', temp: 18, desc: 'ясно' },
+    'париж': { name: 'Париж', country: 'FR', temp: 16, desc: 'переменная облачность' },
+    'берлин': { name: 'Берлин', country: 'DE', temp: 14, desc: 'пасмурно' }
+};
+
+cityInput.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+        const cityName = cityInput.value.trim().toLowerCase();
+        
+        if (!cityName) {
+            citySpan.textContent = 'Введите название города';
+            tempSpan.textContent = '';
+            return;
+        }
+
+        const weatherData = demoWeatherData[cityName];
+
+        if (weatherData) {
+            citySpan.textContent = `Город: ${weatherData.name}, ${weatherData.country}`;
+            tempSpan.textContent = `Температура: ${weatherData.temp}°C, ${weatherData.desc}`;
+        } else {
+            citySpan.textContent = 'Город не найден. Попробуйте: Москва, Лондон, Нью-Йорк, Токио';
+            tempSpan.textContent = '';
+        }
+    }
+});

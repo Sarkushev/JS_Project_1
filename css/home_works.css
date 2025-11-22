@@ -1,8 +1,7 @@
-
 /* GMAIL BLOCK */
 
 .gmail_block {
-    background: black;
+    background: linear-gradient(135deg, var(--bg-darker), var(--bg-dark));
     padding: 100px 0;
 }
 
@@ -10,10 +9,11 @@
     margin-top: 50px;
     display: flex;
     justify-content: space-evenly;
-    border: 1px solid var(--orange);
+    border: 2px solid var(--primary);
     height: 300px;
     border-radius: 20px;
     align-items: center;
+    background: var(--bg-dark);
 }
 
 .form_gmail {
@@ -30,22 +30,24 @@
 /* MOVE BLOCK */
 
 .move_block {
-    background: black;
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-darker));
     padding: 100px 0;
 }
 
 .parent_block {
     height: 500px;
     width: 500px;
-    border: 1px solid var(--orange);
+    border: 2px solid var(--primary);
     position: relative;
     margin: 0 auto;
+    background: var(--bg-dark);
+    border-radius: 10px;
 }
 
 .inner_parent_block {
     height: 400px;
     width: 400px;
-    border: 1px solid var(--orange);
+    border: 2px solid var(--primary);
     border-radius: 18px;
 }
 
@@ -54,10 +56,9 @@
     top: 0;
     width: 50px;
     height: 50px;
-    background-color: red;
+    background: var(--primary);
+    border-radius: 8px;
 }
-
-
 
 .inner_move_block {
     margin-top: 50px;
@@ -73,14 +74,14 @@
     inset: 0;
     margin: auto;
     border-radius: 50%;
-    color: white;
+    color: var(--text-light);
 }
 
 .spike {
     position: absolute;
     width: 8px;
     height: 1px;
-    background: #fff9;
+    background: var(--primary-light);
     line-height: 20px;
     transform-origin: 50%;
     z-index: 5;
@@ -90,7 +91,7 @@
     transform: rotate(var(--rotate)) translateX(var(--dail-size));
 }
 .spike:nth-child(5n+1) {
-    box-shadow: -7px 0 #fff9;
+    box-shadow: -7px 0 var(--primary-light);
 }
 .spike:nth-child(5n+1):after {
     content: attr(data-i);
@@ -137,22 +138,24 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+    color: var(--text-light);
 }
 
 .minute {
     font-size: 36px;
     font-weight: 900;
     position: absolute;
-    background: #000;
+    background: var(--bg-dark);
     z-index: 10;
     right: calc(var(--clock-size)/ 4.5);
     top: 50%;
     transform: translateY(-50%);
+    color: var(--text-light);
 }
 .minute:after {
     content: "";
     position: absolute;
-    border: 2px solid #fff;
+    border: 2px solid var(--primary);
     border-right: none;
     height: 50px;
     left: -10px;
@@ -166,13 +169,13 @@
 /*-------STOP WATCH------ */
 
 .time {
-    color: white;
+    color: var(--text-light);
     display: flex;
     justify-content: center;
     font-size: 80px;
     height: 100px;
     width: 100%;
-    border-bottom: 1px solid var(--orange);
+    border-bottom: 2px solid var(--primary);
     margin-top: 40px;
 }
 
@@ -184,7 +187,7 @@
 
 .stopwatch {
     padding: 100px 0;
-    background: black;
+    background: linear-gradient(135deg, var(--bg-darker), var(--bg-dark));
 }
 
 .time_buttons {
